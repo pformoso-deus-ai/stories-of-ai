@@ -47,6 +47,17 @@ Escrito el 11-dic-2026 y probado solo contra `scripts/servidor_pega.py`: con Sol
 
 Pruebas contra el servidor de pega (con fallos HTTP, JSON roto y respuestas incompletas simulados): piloto de 400, relanzado que solo reintenta los no válidos, los tres frenos de arranque, parada a mitad de lote cuando el coste se dispara, reanudación tras matar el proceso sin líneas rotas, y lote completo de 50.957 en 41 segundos. El veto de «Jarvis», el 11-dic-2026 con una mezcla de 20 candidatos normales y 10 vetados: puntúa los 20 y ninguno de los 10 llega a los resultados ni a la muestra.
 
+## Revisión de las voces (scripts/revision.py)
+Alcance A, decidido por Pablo el 11-dic-2026; el plan está en `docs/PROYECTO.md`, «Revisión de todas las voces».
+
+- `control`: tras el paso 2, 300 aprobados y 300 descartes de Sol al azar, mezclados y sin su veredicto, para medir cuánto bueno tira y cuánto malo deja pasar.
+- `lotes`: tras traducir, lotes de 300 con las voces que cargan las páginas y aún no están leídas con su texto de ahora, más un lote aparte con la segunda lectura de los iniciadores.
+- Cada lector recibe `instrucciones_lectura.md` y su lote, y entrega un JSONL con `ok`, `fuera` o `duda` y el motivo.
+- `juntar` valida cada entrega entera (si falta una voz o sobra una clave, el lote no entra) y escribe `revision.json`. Las dudas, y los iniciadores en los que los dos lectores no coinciden, van a `dudas.md` en la carpeta de trabajo, con su texto, para Pablo.
+- `revision.json` guarda por clave el veredicto, el motivo, las lecturas, si decidió Pablo y una huella del original y de las dos traducciones. Si una traducción cambia, la voz vuelve a leerse.
+- `comprobar`, y `preparar_publicacion.py` con datos que no son de prueba, paran si queda algo sin leer o sin aprobar.
+
 ## Pendiente
 - Lanzar el piloto con Sol, leer la muestra (sobre todo los nombres que el modelo no marcó) y solo entonces el lote completo.
-- Traducir solo los que se publiquen.
+- Control de Sol con `revision.py control` en cuanto esté el lote completo.
+- Traducir solo los que se publiquen, y leerlos todos antes de publicar.

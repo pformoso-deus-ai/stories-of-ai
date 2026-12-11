@@ -26,6 +26,7 @@ Trabajas en la página especial sobre el dataset «Your thoughts on AI» para el
 
 - Nada de lo que salga publicado puede mencionar la empresa de Pablo, sus clientes, proyectos internos ni nombres de infraestructura interna. Esto incluye la página, sus metadatos, los comentarios del código que se sirva al navegador y cualquier texto para redes.
 - Antes de dar algo por publicable, haz una pasada buscando esas menciones y dile a Pablo cualquier caso dudoso.
+- **Ninguna voz de los datos buenos se publica sin estar aprobada en `grafo/revision.json` con el texto que lleva ahora.** Lo exige `preparar_publicacion.py`: no lo saltes. Si cambias la huella de `scripts/revision.py`, todas las voces vuelven a estar sin leer.
 - No publiques ni cambies nada en WordPress sin que Pablo lo pida.
 - El aviso de la licencia MIT (`LICENSE`, a nombre de la empresa) no se copia a lo que se sirve: ni en un fichero, ni en un comentario del código, ni en la página. La licencia vale igual; quien publica es el titular y no necesita llevar el aviso.
 - El repositorio (`pformoso-deus-ai/stories-of-ai`) es **público** desde el 11-dic-2026: todo lo que entra en un commit lo puede leer cualquiera. La página no lo enlaza salvo que Pablo lo decida. **Nada de infraestructura en el repositorio**: ni nombres de servidores, ni direcciones internas, ni rutas de la máquina de Pablo, ni datos del gateway. Eso va en `despliegue/servidor.local.md`, que no se sube. Los nombres internos que no pueden salir publicados se pasan a `comprobar_publicacion.py` por la variable de entorno `HISTORIAS_PROHIBIDAS`. Antes de cada commit, mira que no entre texto de participantes ni claves (el `.gitignore` los deja fuera y `scripts/revisar_commit.py` frena el commit si se cuelan; ver «Repositorio» en `docs/PROYECTO.md`).
@@ -63,7 +64,7 @@ Referencia de formato: las páginas a medida que Pablo ya tiene en el blog. La d
 
 El paso 1 del plan: examen de Sol con las 500. Necesita que Pablo ponga la dirección del gateway y la clave en el entorno.
 
-La revisión de todas las voces que se publiquen está propuesta en `docs/PROYECTO.md` («Revisión de todas las voces»), con dos alcances; Pablo tiene que elegir antes de empezar.
+Revisión de todas las voces: Pablo eligió el alcance A (`docs/PROYECTO.md`, «Revisión de todas las voces»). `scripts/revision.py` está probado con lectores simulados. El control de Sol va justo después del paso 2; la lectura de las voces, después de traducir.
 
 El script del paso 2 (`scripts/puntuar_fragmentos.py`) ya está escrito y probado contra `scripts/servidor_pega.py`. Cuando Sol apruebe el examen: piloto con `--limite 400`, leer el informe y la muestra de lectura, contarle a Pablo el coste real y los casos dudosos, y solo entonces el lote completo.
 

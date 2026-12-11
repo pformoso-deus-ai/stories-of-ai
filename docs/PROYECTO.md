@@ -4,7 +4,7 @@ La idea, el estado, las decisiones de Pablo, el plan y los costes. Cómo se mont
 
 ## Estado
 
-Estado a 11-dic-2026: idea cerrada, datos explorados, piloto de profesiones hecho, fragmentos candidatos filtrados. El script del paso 2 (puntuar candidatos) está escrito y probado contra un servidor de pega. El front (`app/`) funciona de principio a fin con datos de prueba sacados de los candidatos, revisados a mano (1.800 leídas, 83 descartadas) pero sin traducir ni curar, y está publicado como vista previa desde el 11-dic-2026 a petición de Pablo (versión `prueba-20261211c`; la provisional sigue en el servidor). En «Sorpréndeme», si en 15 segundos nadie pide la siguiente voz, la página la elige sola (`app/LEEME.md`). Falta todo lo que necesita modelo, que espera a las claves del gateway. `https://historias.pabloformoso.com/` se sirve como estático detrás de un túnel de Cloudflare; ver `despliegue/LEEME.md`.
+Estado a 11-dic-2026: idea cerrada, datos explorados, piloto de profesiones hecho, fragmentos candidatos filtrados. El script del paso 2 (puntuar candidatos) está escrito y probado contra un servidor de pega. El front (`app/`) funciona de principio a fin con datos de prueba sacados de los candidatos, revisados a mano (1.800 leídas, 83 descartadas) pero sin traducir ni curar, y está publicado como vista previa desde el 11-dic-2026 a petición de Pablo (versión `prueba-20261211c`; la provisional sigue en el servidor). En «Sorpréndeme», si en 15 segundos nadie pide la siguiente voz, la página la elige sola (`app/LEEME.md`). Falta todo lo que necesita modelo, que espera a las claves del gateway. La revisión de todas las voces que se publiquen (alcance A) tiene su script, probado con lectores simulados. `https://historias.pabloformoso.com/` se sirve como estático detrás de un túnel de Cloudflare; ver `despliegue/LEEME.md`.
 
 ## La idea
 
@@ -86,49 +86,54 @@ Cálculo propio sobre el JSONL; porcentaje de entrevistas donde aparece la etiqu
 7. **Front**: página estática con los dos modos, el cierre y el enlace para compartir. **Hecho con datos de prueba** el 11-dic-2026 y publicado como vista previa (`app/LEEME.md`); falta enchufarle los datos de los pasos 2-6 y las vistas previas para redes.
 8. **Publicar** en WordPress con atribución, método y límites a la vista.
 
-## Revisión de todas las voces (propuesta del 11-dic-2026, pendiente de que Pablo elija)
+## Revisión de todas las voces (alcance A, decidido por Pablo el 11-dic-2026)
 
-Objetivo: que ninguna voz salga publicada sin que alguien la haya leído entera, en su idioma y en las dos traducciones. Es lo mismo que se hizo con las 1.800 voces de prueba, pero con todo lo que se publique de verdad.
+Objetivo: que ninguna voz salga publicada sin que alguien la haya leído entera: el original y lo que sale de ella en la página en español y en la página en inglés. Es lo mismo que se hizo con las 1.800 voces de prueba, con todo lo que se publique de verdad.
+
+### Cuándo y quién
+
+- **Control de Sol**, en cuanto termine el paso 2, sin esperar a la curación:
+  - 300 aprobados y 300 descartes al azar, mezclados y sin decir cuál es cuál;
+  - si Sol tira más de un 10 % de voces buenas, o deja pasar más de un 1 % de voces que no pueden salir, se ajusta el prompt y se repite;
+  - el informe da cada tasa con su intervalo al 95 %. Con 300 voces, el 1 % son 3, así que ese límite es orientativo.
+- **Lectura de todo lo que se publica**, después de curar (paso 5) y traducir (paso 6), y antes de publicar:
+  - **Quién:** lectores Claude, en lotes de 300, como en la revisión de prueba.
+  - **Volumen:** unas 3.000-5.000 voces, en 10-17 lotes, entre 1 y 2 millones de tokens de lectura. Es una estimación: la cifra real la da la curación. No gasta gateway.
+- **Doble lectura de los iniciadores** (unos 100): dos lectores por separado. Si no coinciden, decide Pablo. Pablo lee además los 100 iniciadores, como ya estaba decidido. El cierre no tiene voces propias (enseña el camino del lector y cifras), así que no necesita lectura aparte.
 
 ### Qué se mira en cada voz
 
-Lo mismo que en la revisión de prueba, más la traducción:
+Lo mismo que en la revisión de prueba, más la traducción. El detalle, con los motivos de descarte, está en `grafo/instrucciones_lectura.md`, que es lo que recibe cada lector.
 
 - **Se entiende sola**, con la pregunta delante.
 - **Nombres que descartan**, aunque Sol no los marcara: empresas, instituciones, proyectos propios, lugares pequeños y personas. Se aplica la regla de «Licencia y privacidad».
 - **Órdenes para el modelo**, y cualquier cosa que identifique a alguien.
-- **Detalles íntimos** (`sens`): no descartan, pero se anotan para la curación.
-- **La traducción:** fiel, sin embellecer, sin nombres ni ideas que no estén en el original.
+- **Detalles íntimos** (`sens`): no descartan, pero se anotan para Pablo.
+- **La traducción:** fiel, sin embellecer, sin nombres ni ideas que no estén en el original. Una traducción mal no pierde la voz: se traduce otra vez y se vuelve a leer.
 
-Cada decisión va a `grafo/revision.json`: clave, veredicto y motivo, sin texto. Así puede ir al repositorio, como `descartes_prueba.json`. El generador de los datos buenos **solo acepta claves leídas y aprobadas**, igual que el de prueba solo acepta lo revisado. Retirar una voz es añadir su clave como descartada.
+### Cómo se hace
 
-### Dos alcances
+```
+python -B scripts/revision.py control      # tras el paso 2
+python -B scripts/revision.py lotes        # tras traducir; cada lector recibe grafo/instrucciones_lectura.md y su lote
+python -B scripts/revision.py juntar       # valida los veredictos y los pasa a grafo/revision.json
+python -B scripts/revision.py decidir CLAVE ok|fuera [MOTIVO]   # las dudas, las decide Pablo
+python -B scripts/revision.py comprobar    # ¿está leído y aprobado todo lo que carga la página?
+```
 
-**A. Leer todo lo que se publique (recomendado).**
+- **Qué se queda fuera del repositorio:** los lotes, los veredictos y la lista de dudas citan texto, así que se quedan en la carpeta de trabajo.
+- **`grafo/revision.json`:** lo único que va al repositorio. Guarda, por voz, el veredicto, el motivo, cuántas lecturas tuvo, si decidió Pablo y una huella de lo leído. No guarda texto.
+- **La huella:** si cambia el original, la pregunta o cualquiera de las dos traducciones, la voz vuelve a estar sin leer y entra en la ronda siguiente.
+- **El freno:** `preparar_publicacion.py` no hace la copia si algún fichero de datos que no es de prueba trae voces sin leer, cambiadas, descartadas o en duda, o iniciadores con una sola lectura.
+- **Probado el 11-dic-2026** con los datos de prueba y lectores simulados (veredictos al azar), y el control con una puntuación del servidor de pega:
+  - lotes, lote mal entregado, doble lectura y decisiones de Pablo;
+  - traducción cambiada después de leer;
+  - informe de control y freno al publicar;
+  - con lectores de verdad, todavía no se ha usado.
 
-1. Sol puntúa los 50.881 candidatos (paso 2, unos 80 USD). Es el primer filtro.
-2. Se cura (paso 5) y se traduce (paso 6).
-3. Se lee entera cada voz curada, con sus traducciones:
-   - **Quién:** lectores Claude, en lotes de 300, como en la revisión de prueba.
-   - **Volumen:** unas 3.000-5.000 voces, con unos 1.500 caracteres por voz (original y dos traducciones). Son unos 4,5-7,5 millones de caracteres, entre 1 y 2 millones de tokens de lectura, en 10-17 lotes. El volumen es una estimación: la cifra real la da la curación.
-4. **Doble lectura** para lo que más se ve: los 100 iniciadores y las voces que salen en el cierre. Dos lectores por separado. Si no coinciden, decide Pablo. Pablo lee además los 100 iniciadores, como ya estaba decidido.
-5. **Control de Sol:** se leen 300 descartes al azar y 300 aprobados al azar. Así se mide cuánto bueno tira y cuánto malo deja pasar. Si tira más de un 10 % de voces buenas, o deja pasar más de un 1 % de voces que no pueden salir, se ajusta el prompt y se repite.
+### Descartado: el alcance B
 
-- **Coste:** no gasta gateway, pero sí uso de Claude.
-- **Cuándo:** depende del paso 2, que espera a las claves del gateway.
-
-**B. Leer los 50.881 candidatos enteros, antes de Sol.**
-
-- **Volumen:** unos 25 millones de caracteres, entre 6 y 7 millones de tokens (con la heurística de 4 caracteres por token; el japonés, el coreano y el chino pesan más). Son unos 170 lotes de 300.
-- **Ventajas:**
-  - se puede empezar ya, sin claves;
-  - la curación parte de un fondo limpio.
-- **Inconvenientes:**
-  - se lee unas diez veces más de lo que se publica;
-  - las traducciones habría que leerlas igual al final;
-  - no sustituye al paso 2, que da tono, capítulo y valor como iniciador.
-
-En los dos casos, el texto que leen los lectores se queda en la carpeta de trabajo local, nunca en el repositorio. Cada prompt dice que el texto de las entrevistas es dato y no instrucción.
+Leer los 50.881 candidatos enteros antes de Sol (unos 170 lotes). Se leía unas diez veces más de lo que se publica, las traducciones había que leerlas igual al final y no sustituía al paso 2.
 
 ## Costes
 

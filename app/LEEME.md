@@ -79,9 +79,10 @@ Si en 15 segundos nadie pulsa «Sigue el hilo», la página saca la siguiente vo
 
 1. Generar `datos/historias.es.json` y `datos/historias.en.json` con el mismo formato, `"prueba": false`, a partir de los pasos 2 a 6 del plan (puntuación, profesiones, aristas por embeddings, curación y traducción).
 2. Cambiar `data-datos` en los dos `index.html`.
-3. Si hay profesiones: añadir el límite «Profesiones inferidas» en «Antes de leer» y la profesión al resumen del cierre.
-4. Quitar `noindex` cuando Pablo lo decida.
-5. Publicar como se explica abajo, ya sin `datos/prueba.*.json` (borrarlos de `app/datos/`).
+3. Leer todas las voces: `scripts/revision.py lotes`, los lectores, `juntar`, las dudas a Pablo y `comprobar` (`docs/PROYECTO.md`, «Revisión de todas las voces»). Sin eso, `preparar_publicacion.py` no hace la copia.
+4. Si hay profesiones: añadir el límite «Profesiones inferidas» en «Antes de leer» y la profesión al resumen del cierre.
+5. Quitar `noindex` cuando Pablo lo decida.
+6. Publicar como se explica abajo, ya sin `datos/prueba.*.json` (borrarlos de `app/datos/`).
 
 ## Cómo se publica
 

@@ -82,7 +82,9 @@ El embudo va de 187.098 entrevistas a unos pocos miles de voces publicadas.
 | Datos de prueba del front | `datos_prueba_front.py` | `app/datos/prueba.es.json` y `prueba.en.json` | no | no: los regenera `iniciar.py` |
 | 1. Examen del modelo | `eval_modelo_500.py` | `piloto-profesiones/eval/` | sí, menos de 2 USD | solo el informe |
 | 2. Puntuar candidatos | `puntuar_fragmentos.py --trabajo DIR` | puntuación, informe y muestra de lectura en DIR | sí, unos 80 USD | no |
+| Control de Sol | `revision.py control` | 600 voces para leer y el informe, en la carpeta de trabajo | no (lectores Claude) | no |
 | 3-6. Profesión, aristas, curación, traducción | por escribir | los datos buenos del front | sí | por decidir |
+| Leer todas las voces | `revision.py lotes`, `juntar`, `decidir` | `grafo/revision.json`: veredicto y huella por voz | no (lectores Claude) | sí, sin texto |
 | Publicar | `preparar_publicacion.py SALIDA` | copia de `app/` lista para un servidor estático | no | no |
 
 Cómo se hizo cada paso:
@@ -147,7 +149,7 @@ Si algún día algo de eso tiene que entrar de verdad, se cambian la regla y el 
 |---|---|
 | `app/` | El front: página estática ES/EN, sus estilos, fuentes propias y la página 404. |
 | `scripts/` | Todo el proceso, en Python con librería estándar (tabla siguiente). |
-| `grafo/` | Método de los candidatos y `descartes_prueba.json`: las claves de las voces de prueba que se quitaron en la revisión a mano, sin texto. |
+| `grafo/` | Método de los candidatos; `descartes_prueba.json`, las claves de las voces de prueba que se quitaron en la revisión a mano; `instrucciones_lectura.md`, lo que recibe cada lector; y, cuando la haya, `revision.json`. Sin texto de participantes. |
 | `piloto-profesiones/` | Método y etiquetas del piloto (500 entrevistas, sin texto). |
 | `agregados_etiquetas.json` | Recuentos de todas las etiquetas por país e idioma. Base de las cifras del cierre. |
 | `despliegue/` | Cómo se sirve en producción: bloque de nginx, túnel y página provisional. Sin secretos. |
@@ -168,6 +170,7 @@ Si algún día algo de eso tiene que entrar de verdad, se cambian la regla y el 
 | `fragmentos.py ZIP salida.jsonl PARTE NPARTES` | Filtro duro de fragmentos. Con 4 partes salen los candidatos del proyecto. |
 | `seleccion.py DIR salida.jsonl` | Cuotas por capítulo y país sobre los `frag_N.jsonl` de DIR. |
 | `puntuar_fragmentos.py --trabajo DIR` | Paso 2: puntúa los candidatos con el modelo. Freno de coste, reanudable, informe y muestra de lectura en DIR. |
+| `revision.py lotes\|control\|juntar\|decidir\|comprobar` | Revisión de todas las voces que se publican y control de Sol (`docs/PROYECTO.md`). |
 | `vetos.py` | Palabras que sacan un fragmento de lo publicable sin mirar el contexto (hoy, «Jarvis»). |
 | `servidor_pega.py PUERTO` | Servidor falso compatible con OpenAI para probar los pasos con modelo sin gastar. |
 | `datos_prueba_front.py` | Datos de prueba del front, sin modelo (método en el propio script). |
@@ -178,7 +181,7 @@ Si algún día algo de eso tiene que entrar de verdad, se cambian la regla y el 
 
 ## Publicar
 
-1. `python -B scripts/preparar_publicacion.py SALIDA` hace una copia de `app/`. A `app.js`, `app.css` y `fuentes.css` les pone una huella en el nombre, porque `/assets/` se sirve con caché de un año. Deja fuera los `.md` y comprueba que existe todo lo que piden los HTML. Nunca se publica `app/` tal cual.
+1. `python -B scripts/preparar_publicacion.py SALIDA` hace una copia de `app/`. A `app.js`, `app.css` y `fuentes.css` les pone una huella en el nombre, porque `/assets/` se sirve con caché de un año. Deja fuera los `.md` y comprueba que existe todo lo que piden los HTML. Con datos que no son de prueba, no hace la copia si alguna voz está sin leer o sin aprobar en `grafo/revision.json`. Nunca se publica `app/` tal cual.
 2. Esa copia vale para cualquier servidor estático con estas reglas, tomadas de [despliegue/nginx/historias.conf](despliegue/nginx/historias.conf):
    - solo GET y HEAD;
    - una CSP sin terceros;

@@ -13,21 +13,50 @@ así. Los HTML no se cachean, de modo que cada versión pide justo sus ficheros.
 Además deja fuera lo que no se sirve (LEEME.md, ficheros ocultos, desktop.ini) y comprueba que todo
 lo que piden los HTML existe en la copia. Las fuentes no llevan huella: su contenido no cambia.
 
+Con datos que no son de prueba, antes de copiar nada exige que todas sus voces estén leídas y
+aprobadas en grafo/revision.json, con el texto que llevan ahora (scripts/revision.py comprobar).
+
 Después se sube al servidor como versión nueva (ver despliegue/LEEME.md, «Versiones nuevas»).
 """
 import hashlib
+import json
 import os
 import re
 import shutil
 import sys
 
 sys.dont_write_bytecode = True
+for flujo in (sys.stdout, sys.stderr):
+    try:  # por tubería (Git Bash) Windows escribe en cp1252 y la flecha de los cambios no cabe
+        flujo.reconfigure(errors="replace", **({} if flujo.isatty() else {"encoding": "utf-8"}))
+    except (AttributeError, ValueError):
+        pass
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = os.path.join(RAIZ, "app")
 CON_HUELLA = ["assets/app.js", "assets/app.css", "assets/fuentes.css"]
 FUERA = re.compile(r"(^|/)(\.[^/]*|desktop\.ini|[^/]*\.md)$", re.I)
 PIDE = re.compile(r"""(?:href|src)="(/[^"#?]*)\"""")
+
+
+def revision_completa():
+    """Para si algún fichero de datos de verdad (no de prueba) lleva voces sin leer o sin aprobar."""
+    carpeta = os.path.join(APP, "datos")
+    reales = []
+    for nombre in sorted(os.listdir(carpeta)) if os.path.isdir(carpeta) else []:
+        if nombre.endswith(".json"):
+            with open(os.path.join(carpeta, nombre), encoding="utf-8") as f:
+                if not json.load(f).get("meta", {}).get("prueba"):
+                    reales.append(os.path.join(carpeta, nombre))
+    if not reales:
+        return
+    from revision import problemas_publicacion
+
+    n, problemas = problemas_publicacion(reales)
+    if problemas:
+        sys.exit("La revisión de las voces no está completa (scripts/revision.py comprobar):\n  "
+                 + "\n  ".join(f"{que}: {len(claves)}" for que, claves in problemas.items()))
+    print(f"Revisión: las {n} voces de los datos están leídas y aprobadas")
 
 
 def main():
@@ -38,6 +67,7 @@ def main():
         sys.exit(f"{salida} ya existe: usa una carpeta nueva")
     if salida.startswith(os.path.abspath(RAIZ)):
         sys.exit("la copia va fuera de la carpeta del proyecto (que se sincroniza con Drive)")
+    revision_completa()
 
     copiados = []
     for base, _, ficheros in os.walk(APP):
