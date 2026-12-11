@@ -39,10 +39,10 @@ Un **grafo de voces reales**. El lector elige un primer mensaje y la página le 
 
 ## Repositorio
 
-- Remoto: `https://github.com/pformoso-deus-ai/stories-of-ai`, rama `main`, desde el 11-dic-2026. Privado; preparado para hacerse público cuando Pablo lo decida.
+- Remoto: `https://github.com/pformoso-deus-ai/stories-of-ai`, rama `main`, desde el 11-dic-2026. **Público** desde el 11-dic-2026, por decisión de Pablo.
 - En la copia de Pablo, el `.git` vive fuera de la carpeta sincronizada con Drive, para que Drive no sincronice las tripas de git.
 - **Fuera del repositorio** (`.gitignore`): todo lo que lleva texto de participantes (`piloto-profesiones/muestra_500.jsonl`, `grafo/candidatos_fragmentos.jsonl.gz`, `app/datos/*.json`), el dataset y cualquier clave. Esos ficheros siguen en esta carpeta; en un clon nuevo los regenera `scripts/iniciar.py`, que además instala el control de commits (`scripts/revisar_commit.py`).
-- **Para hacerlo público:** la documentación ya no nombra infraestructura interna (limpiada el 11-dic-2026). Quedan dos cosas, a propósito: el nombre de la cuenta y la `LICENSE`, MIT a nombre de DEUS.AI (decidido por Pablo el 11-dic-2026; cubre el código y los textos de la página). **El historial de git anterior a la limpieza sí nombra el servidor y su red**: antes de abrirlo hay que reescribir ese historial o publicar un repositorio nuevo con un solo commit.
+- **Cómo se hizo público (11-dic-2026):** se quitó de la documentación toda la infraestructura interna (está en `despliegue/servidor.local.md`, que no se sube). El historial anterior la nombraba, así que se borró el repositorio en GitHub y se volvió a crear con un solo commit limpio: los commits viejos ya no existen allí. Quedan a propósito el nombre de la cuenta y la `LICENSE`, MIT a nombre de DEUS.AI (decidido por Pablo; cubre el código y los textos de la página). En la copia de Pablo hay un respaldo local del historial viejo (`refs/respaldo/historial-privado`), que no se sube.
 
 ## El dataset
 
