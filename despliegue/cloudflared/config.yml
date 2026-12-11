@@ -1,0 +1,23 @@
+# Túnel de Cloudflare para historias.pabloformoso.com.
+#
+# Va en /etc/cloudflared/config.yml del servidor.
+# Sustituye <ID-DEL-TUNEL> por el identificador que da `cloudflared tunnel create`.
+#
+# El fichero de credenciales (<ID-DEL-TUNEL>.json) es secreto. Vive solo en el
+# servidor, con permisos 600. Nunca en esta carpeta, que se sincroniza con
+# Drive, ni en un repositorio.
+
+tunnel: <ID-DEL-TUNEL>
+credentials-file: /etc/cloudflared/<ID-DEL-TUNEL>.json
+
+# Métricas solo en local.
+metrics: 127.0.0.1:20241
+
+ingress:
+  # Solo este nombre llega a nginx, y solo al bloque de historias (127.0.0.1:8080).
+  - hostname: historias.pabloformoso.com
+    service: http://127.0.0.1:8080
+    originRequest:
+      connectTimeout: 10s
+  # Cualquier otro nombre que apunte al túnel recibe un 404 de Cloudflare.
+  - service: http_status:404

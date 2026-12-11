@@ -1,0 +1,32 @@
+# Texto de participantes: no va a ningún repositorio (AGENTS.md, «Reglas de datos»).
+# Se queda en la carpeta del proyecto; los datos de la app se regeneran con scripts/datos_prueba_front.py.
+piloto-profesiones/muestra_500.jsonl
+grafo/candidatos_fragmentos.jsonl.gz
+app/datos/*.json
+# El examen del modelo: los desacuerdos llevan la evidencia que cita el modelo.
+piloto-profesiones/eval/desacuerdos_*.csv
+
+# Por si aparece algo parecido en otro sitio: el dataset y sus extractos nunca.
+*.jsonl
+*.jsonl.gz
+*.zip
+
+# Rutas locales que guarda scripts/iniciar.py (sin claves).
+ajustes.local.json
+
+# Notas privadas de Pablo: el servidor, su red y las rutas de su máquina (despliegue/servidor.local.md).
+*.local.md
+
+# Claves y credenciales (solo por entorno).
+.env
+.env.*
+*.pem
+cert.pem
+*credentials*.json
+
+# Restos de Python, Windows y Drive.
+__pycache__/
+*.pyc
+desktop.ini
+.DS_Store
+.tmp.driveupload/

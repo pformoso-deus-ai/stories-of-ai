@@ -1,0 +1,93 @@
+:root {
+	--bg: #0b0f14;
+	--fg: #e6f0ff;
+	--fg-dim: #9aa6bd;
+	--dim: #6b7a93;
+	--very-dim: #3a4566;
+	--accent: #7aa2ff;
+	--sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	--mono: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	min-height: 100%;
+	background: var(--bg);
+	color: var(--fg);
+	font-family: var(--sans);
+	line-height: 1.6;
+}
+
+main {
+	max-width: 38rem;
+	margin: 0 auto;
+	padding: 18vh 1.5rem 4rem;
+}
+
+.eyebrow,
+nav {
+	font-family: var(--mono);
+	font-size: 0.78rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--dim);
+}
+
+.eyebrow::before {
+	content: "";
+	display: inline-block;
+	width: 0.5rem;
+	height: 0.5rem;
+	margin-right: 0.6rem;
+	border-radius: 50%;
+	background: var(--accent);
+	vertical-align: 0.05rem;
+	animation: latido 2.4s ease-in-out infinite;
+}
+
+@keyframes latido {
+	0%, 100% { opacity: 0.35; }
+	50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.eyebrow::before {
+		animation: none;
+	}
+}
+
+h1 {
+	margin: 1rem 0 1.5rem;
+	font-size: clamp(2rem, 6vw, 3rem);
+	line-height: 1.1;
+	font-weight: 600;
+}
+
+p {
+	color: var(--fg-dim);
+	font-size: 1.08rem;
+}
+
+nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.5rem;
+	margin-top: 3rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--very-dim);
+}
+
+a {
+	color: var(--accent);
+	text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+	text-decoration: underline;
+}

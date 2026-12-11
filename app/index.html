@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex">
+	<title>2026 en IA. Crea tu historia.</title>
+	<meta name="description" content="Casi doscientas mil personas contaron cómo viven con la IA. Sigue el hilo de voz en voz y crea tu propia historia.">
+	<link rel="alternate" hreflang="en" href="/en/">
+	<link rel="icon" href="data:,">
+	<link rel="stylesheet" href="/assets/fuentes.css">
+	<link rel="stylesheet" href="/assets/app.css">
+	<script type="module" src="/assets/app.js"></script>
+</head>
+<body data-datos="/datos/prueba.es.json">
+	<a class="saltar" href="#principal">Saltar al contenido</a>
+
+	<header class="folio">
+		<a href="https://pabloformoso.com/">← Elegir la pastilla roja</a>
+		<span class="folio-centro">Otoño de 2026 · 187.098 voces</span>
+		<a href="/en/" hreflang="en" lang="en">English</a>
+	</header>
+
+	<p class="aviso-prueba" id="avisoPrueba" hidden>Vista previa con datos de prueba: las voces aún no están traducidas ni son la selección final.</p>
+
+	<main id="principal">
+		<section class="hero">
+			<p class="eyebrow">2026 en IA</p>
+			<h1>Crea tu <em>historia</em>.</h1>
+			<p class="lede">En otoño de 2026, casi doscientas mil personas de todo el mundo contaron en una entrevista cómo vivían con la IA: qué les había cambiado, qué no le dejaban tocar y qué le pedían.</p>
+			<p class="lede">Aquí no vas a leer una media. Vas a seguir un hilo de voz en voz, como la savia que sube de raíz en raíz, y al final verás cuánta gente pensaba lo mismo.</p>
+			<p class="lede lede-sombra">Dentro de unos años esto será arqueología: la foto de la semana en que todavía nos preguntaban qué nos parecía.</p>
+		</section>
+
+		<section class="limites" aria-labelledby="limitesTitulo">
+			<h2 id="limitesTitulo" class="eyebrow">Antes de leer</h2>
+			<ul>
+				<li><strong>No es la población.</strong> Solo hablan usuarios de Claude que se apuntaron a la entrevista y aceptaron publicarla. Es el bosque visto desde un único sendero.</li>
+				<li><strong>Una semana.</strong> Todo se dijo en unos pocos días de otoño de 2026. Es una foto, no una película.</li>
+				<li><strong>Hay máquinas en medio.</strong> Las etiquetas de cada respuesta las puso un modelo de Anthropic. Las traducciones las hizo otro modelo, el nuestro.</li>
+				<li><strong>Voces sin retocar, pero escogidas.</strong> Se traducen tal cual. Quitamos las que nombran a personas, empresas, instituciones o lugares pequeños, y las entrevistas marcadas como sensibles.</li>
+			</ul>
+		</section>
+
+		<section class="inicio" id="inicio" aria-labelledby="inicioTitulo">
+			<h2 id="inicioTitulo" class="mov"><span class="mov-n">I</span> Elige cómo empezar</h2>
+			<div class="modos">
+				<button type="button" class="modo" data-modo="sorpresa">
+					<span class="modo-nombre">Sorpréndeme</span>
+					<span class="modo-desc">La página elige el camino. Tú solo lees.</span>
+				</button>
+				<button type="button" class="modo" data-modo="crear">
+					<span class="modo-nombre">Quiero crear la historia</span>
+					<span class="modo-desc">Eliges la primera voz y, en cada paso, por dónde sigue.</span>
+				</button>
+			</div>
+		</section>
+
+		<section class="semillas" id="semillas" aria-labelledby="semillasTitulo" hidden>
+			<h2 id="semillasTitulo" class="mov"><span class="mov-n">II</span> Elige la primera voz</h2>
+			<p class="mov-lede">Cada una es una semilla. De la que elijas crecerá todo lo demás.</p>
+			<ul class="semillas-lista" id="semillasLista"></ul>
+			<button type="button" class="boton-sec" id="otrasSemillas">Otras voces</button>
+		</section>
+
+		<section class="historia" id="historia" aria-labelledby="historiaTitulo" hidden>
+			<h2 id="historiaTitulo" class="mov"><span class="mov-n">III</span> Tu historia</h2>
+			<p class="compartida" id="compartida" hidden>Alguien ha trazado este camino y te lo ha pasado. Al final puedes empezar el tuyo.</p>
+			<nav class="progreso" aria-label="Capítulos de la entrevista">
+				<ol id="progreso"></ol>
+			</nav>
+			<ol class="voces" id="voces"></ol>
+			<div class="caminos" id="caminos" aria-live="polite"></div>
+		</section>
+
+		<section class="cierre" id="cierre" aria-labelledby="cierreTitulo" hidden>
+			<h2 id="cierreTitulo" class="mov"><span class="mov-n">IV</span> Así ha crecido tu raíz</h2>
+			<div id="cierreContenido"></div>
+		</section>
+
+		<noscript>
+			<p class="sin-js">Esta página necesita JavaScript para ir de voz en voz.</p>
+		</noscript>
+	</main>
+
+	<footer class="pie">
+		<p>Las voces vienen del conjunto de datos <a href="https://institute.anthropic.com/your-thoughts-on-ai/">«Your thoughts on AI»</a> del Anthropic Institute. Cita: Handa et al. (2026), «What Half a Million People Want from AI». Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>. Hemos filtrado, traducido y reordenado el material.</p>
+		<p>Una página de <a href="https://pabloformoso.com/">Elegir la pastilla roja</a>.</p>
+	</footer>
+</body>
+</html>
